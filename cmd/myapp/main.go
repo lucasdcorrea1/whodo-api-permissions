@@ -7,8 +7,8 @@ import (
 	"gitlab.com/whodo-projects/saas/whodo-api-auth/shared/database"
 	"gitlab.com/whodo-projects/saas/whodo-api-auth/shared/middleware"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/app"
-	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/persistence/repositories"
 	v1 "gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/presentation/controllers/v1"
+	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/persistence/repositories"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/usecases"
 	"go.uber.org/zap"
 
