@@ -7,7 +7,7 @@ RUN go mod download
 	
 COPY . .
 	
-RUN CGO_ENABLED=0 GOOS=linux go build -o whodo-api-resources ./cmd/myapp
+RUN CGO_ENABLED=0 GOOS=linux go build -o whodo-api-permissions ./cmd/myapp
 	
 FROM alpine:latest
 	
@@ -15,8 +15,8 @@ RUN apk --no-cache add ca-certificates
 	
 WORKDIR /root/
 	
-COPY --from=builder /app/whodo-api-resources .
+COPY --from=builder /app/whodo-api-permissions .
 	
-EXPOSE 8046
+EXPOSE 8047
 	
-CMD ["./whodo-api-resources"]
+CMD ["./whodo-api-permissions"]

@@ -7,9 +7,9 @@ import (
 	"gitlab.com/whodo-projects/saas/whodo-api-auth/shared/database"
 	"gitlab.com/whodo-projects/saas/whodo-api-auth/shared/middleware"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/app"
-	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/application/usecases"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/persistence/repositories"
 	v1 "gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/presentation/controllers/v1"
+	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/usecases"
 	"go.uber.org/zap"
 
 	"github.com/gin-contrib/cors"
@@ -30,15 +30,15 @@ func main() {
 		AllowCredentials: true,
 	}))
 
-	resourceRepo := repositories.NewResourceRepository()
-	resourceUseCase := usecases.NewResourceUseCase(resourceRepo)
+	permissionRepo := repositories.NewPermissionRepository()
+	permissionUseCase := usecases.NewPermissionUseCase(permissionRepo)
 
 	authMiddleware := middleware.AuthMiddleware(app.GetJwtSecret(), zap.NewExample())
 
-	v1.RegisterRoutes(r, resourceUseCase, authMiddleware)
+	v1.RegisterRoutes(r, permissionUseCase, authMiddleware)
 
-	log.Println("API is running on port 8046")
-	if err := r.Run(":8046"); err != nil {
+	log.Println("API is running on port 8047")
+	if err := r.Run(":8047"); err != nil {
 		log.Fatalf("Failed to start server: %v", err)
 	}
 }
