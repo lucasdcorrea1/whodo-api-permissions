@@ -2,8 +2,8 @@ package repositories
 
 import (
 	dbhandler "gitlab.com/whodo-projects/saas/whodo-api-auth/shared/database"
-	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/domain/repository"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/models"
+	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/repository"
 )
 
 type permissionRepository struct{}
