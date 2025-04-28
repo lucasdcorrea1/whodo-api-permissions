@@ -1,10 +1,9 @@
 package v1
 
 import (
+	"github.com/gin-gonic/gin"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/interfaces/http/handlers"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/usecases"
-
-	"github.com/gin-gonic/gin"
 )
 
 func RegisterPermissionsRoutes(router *gin.Engine, permissionUseCase usecases.PermissionUseCase, authMiddleware gin.HandlerFunc) {
