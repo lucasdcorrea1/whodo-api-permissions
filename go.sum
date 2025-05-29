@@ -37,8 +37,6 @@ github.com/golang-jwt/jwt/v4 v4.5.1/go.mod h1:m21LjoU+eqJr34lmDMbreY2eSTRJ1cv77w
 github.com/google/go-cmp v0.5.5 h1:Khx7svrCpmxxtHBq5j2mp/xVjsi8hQMfNLvJFAlrGgU=
 github.com/google/go-cmp v0.5.5/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
 github.com/google/gofuzz v1.0.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
-github.com/gorilla/websocket v1.5.3 h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
-github.com/gorilla/websocket v1.5.3/go.mod h1:YR8l580nyteQvAITg2hZ9XVh4b55+EU/adAjf1fMHhE=
 github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=
@@ -86,8 +84,12 @@ github.com/twitchyliquid64/golang-asm v0.15.1 h1:SU5vSMR7hnwNxj24w34ZyCi/FmDZTkS
 github.com/twitchyliquid64/golang-asm v0.15.1/go.mod h1:a1lVb/DtPvCB8fslRZhAngC2+aY1QWCk3Cedj/Gdt08=
 github.com/ugorji/go/codec v1.2.12 h1:9LC83zGrHhuUA9l16C9AHXAqEV/2wBQ4nkvumAE65EE=
 github.com/ugorji/go/codec v1.2.12/go.mod h1:UNopzCgEMSXjBc6AOMqYvWC1ktqTAfzJZUZgYf6w6lg=
-gitlab.com/whodo-projects/saas/whodo-api-auth v0.0.5 h1:odr4DvOt4x6Gv9VqZIkLtvn+0QIKv5v7SH8CQMTDhqk=
-gitlab.com/whodo-projects/saas/whodo-api-auth v0.0.5/go.mod h1:V6ykWLLWeXo58h9YI6Z9k9fZxsG5qA2h6iPMlMtb5zE=
+gitlab.com/whodo-projects/saas/whodo-api-auth v0.0.10 h1:YMtkV9ndCyRwQOn6SP+GxmRRr+x78aB38I2Yloj4d8k=
+gitlab.com/whodo-projects/saas/whodo-api-auth v0.0.10/go.mod h1:uM0/ykTj6oyQaxIesgQJoce6Fs3JTFn3Erm+QayCVw0=
+gitlab.com/whodo-projects/saas/whodo-api-companies v0.0.2 h1:sYq/aKsE1bP+RN93u//k/cf1N8Np8vq3Lyvq/Z4gnz8=
+gitlab.com/whodo-projects/saas/whodo-api-companies v0.0.2/go.mod h1:w+2GlmFOtKY3CXf1eyVUa6WvFj/cTHZOP5EPY9NEJ+0=
+gitlab.com/whodo-projects/saas/whodo-api-plans v0.0.4 h1:1OdSjXYAOv0K+2veg3ZQfjclh5wzwfH0xIYXGkC81/8=
+gitlab.com/whodo-projects/saas/whodo-api-plans v0.0.4/go.mod h1:uCs/djkBVgDmsPml0cv8cpBcQrsfnqHmOEz0rUO3n6I=
 go.uber.org/goleak v1.3.0 h1:2K3zAYmnTNqV73imy9J1T3WC+gmCePx2hEGkimedGto=
 go.uber.org/goleak v1.3.0/go.mod h1:CoHD4mav9JJNrW/WLlf7HGZPjdw8EucARQHekz1X6bE=
 go.uber.org/multierr v1.10.0 h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=

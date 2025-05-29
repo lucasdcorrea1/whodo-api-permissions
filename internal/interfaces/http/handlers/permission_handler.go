@@ -4,19 +4,43 @@ import (
 	"net/http"
 	"strconv"
 
+	"github.com/gin-gonic/gin"
+	permissions "gitlab.com/whodo-projects/saas/whodo-api-auth/shared/permissions"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/internal/interfaces/http/dto"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/models"
 	"gitlab.com/whodo-projects/saas/whodo-api-permissions/shared/usecases"
-
-	"github.com/gin-gonic/gin"
 )
 
 type PermissionsHandler struct {
 	permissionUseCase usecases.PermissionUseCase
+	permissionService *permissions.PermissionService
 }
 
-func NewPermissionsHandler(permissionUseCase usecases.PermissionUseCase) *PermissionsHandler {
-	return &PermissionsHandler{permissionUseCase: permissionUseCase}
+func NewPermissionsHandler(permissionUseCase usecases.PermissionUseCase, permissionService *permissions.PermissionService) *PermissionsHandler {
+	return &PermissionsHandler{permissionUseCase: permissionUseCase, permissionService: permissionService}
+}
+
+func (h *PermissionsHandler) ListPermissions(c *gin.Context) {
+	user, err := h.permissionService.GetUser(c)
+
+	isSuperAdmin, err := h.permissionService.IsSuperAdmin(user.Roles)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Ocorreu um erro"})
+		return
+	}
+
+	if !isSuperAdmin {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Ocorreu um erro"})
+		return
+	}
+
+	permissions, err := h.permissionUseCase.ListAllPermissions()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Ocorreu um erro"})
+		return
+	}
+
+	c.JSON(http.StatusOK, permissions)
 }
 
 func (h *PermissionsHandler) AddResourceToPermission(c *gin.Context) {

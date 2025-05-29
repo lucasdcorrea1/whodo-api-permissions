@@ -11,7 +11,6 @@ type PermissionUseCase interface {
 	FindPermissionByID(id uint64) (*models.Permission, error)
 	AddResourceToPermission(permissionID uint64, resourceID uint64) error
 	RemoveResourceFromPermission(permissionID uint64, resourceID uint64) error
-	// ListResourcesByPermission(permissionID uint64) ([]models.Resource, error)
 	ListAllPermissions() ([]models.Permission, error)
 }
 
